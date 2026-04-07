@@ -1,0 +1,285 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.pres{width:100%}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:16px}
+.nav-btns{display:flex;gap:8px}
+.nav button{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 14px;font-size:13px;cursor:pointer;color:var(--color-text-primary)}
+.nav button:hover{background:var(--color-background-secondary)}
+.nav button:disabled{opacity:0.3;cursor:not-allowed}
+.slide-counter{font-size:13px;color:var(--color-text-secondary)}
+.dot-track{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--color-border-secondary);cursor:pointer;transition:background 0.2s}
+.dot.active{background:var(--color-text-primary)}
+.slide{display:none;min-height:430px;border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:28px 32px;background:var(--color-background-primary)}
+.slide.active{display:flex;flex-direction:column}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:var(--border-radius-md);margin-bottom:10px}
+.slide-title{font-size:21px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.slide-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:18px;line-height:1.5}
+.cue{font-size:12px;padding:8px 12px;border-radius:var(--border-radius-md);border-left:2px solid #378ADD;background:#E6F1FB;color:#0C447C;margin-bottom:14px;line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:4px}
+.card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+.card-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.card-value{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.card-note{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.list li{display:flex;gap:10px;font-size:13px;line-height:1.5;color:var(--color-text-primary)}
+.list li::before{content:"—";color:var(--color-text-secondary);flex-shrink:0}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sec{font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em}
+.box{border-radius:var(--border-radius-md);padding:12px 14px;margin-top:12px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px}
+.row-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.row-item:last-child{border-bottom:none}
+.row-icon{width:26px;height:26px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.row-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:1px}
+.row-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:5px 8px;font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.tbl td{padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.quote{font-size:14px;font-style:italic;color:var(--color-text-secondary);line-height:1.6;padding-left:12px;border-left:2px solid var(--color-border-primary);margin:10px 0}
+.xlogo{width:44px;height:44px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.xlogo svg{width:22px;height:22px;fill:#fff}
+</style>
+
+<div class="pres">
+<div class="nav">
+  <div class="nav-btns">
+    <button id="prev" onclick="go(-1)" disabled>← Anterior</button>
+    <button id="next" onclick="go(1)">Siguiente →</button>
+  </div>
+  <span class="slide-counter" id="ctr">1 / 9</span>
+</div>
+
+<div class="slide active" id="s0">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div class="xlogo"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+    <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.08em;margin-bottom:8px">EQUIPO PESTO · MARKETING DIGITAL · UDESA</div>
+    <div style="font-size:26px;font-weight:500;color:var(--color-text-primary);line-height:1.2;margin-bottom:12px">X (Twitter)<br>en el marketing digital</div>
+    <div class="quote" style="margin-bottom:16px">"Si Instagram es donde las marcas se ven perfectas,<br>X es donde las marcas son juzgadas."</div>
+    <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;max-width:460px">De la red del pajarito azul a la "super app" de Elon Musk: oportunidades, riesgos y estrategia para marcas en 2025.</div>
+    <div style="margin-top:18px;display:flex;gap:6px;flex-wrap:wrap">
+      <span class="pill" style="background:#F1EFE8;color:#5F5E5A">611M usuarios activos</span>
+      <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Fundada 2006</span>
+      <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Rebrand a X: 2023</span>
+      <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Propietario: Elon Musk</span>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--color-text-secondary);margin-top:16px">Fuentes: Statista, Sprout Social, DataReportal 2025</div>
+</div>
+
+<div class="slide" id="s1">
+  <span class="tag" style="background:#E6F1FB;color:#0C447C">01 — Lógica de la plataforma</span>
+  <div class="slide-title">¿Cómo funciona X?</div>
+  <div class="slide-sub">Conversación pública en tiempo real — y ahora, ambición de ser una super app.</div>
+  <div class="two-col">
+    <div>
+      <div class="sec">Objetivo principal</div>
+      <ul class="list">
+        <li>Conversación pública e instantánea</li>
+        <li>Centro de noticias y trending topics globales</li>
+        <li>Super app en construcción: pagos, IA, contenido premium</li>
+      </ul>
+      <div class="box" style="margin-top:10px">
+        <div class="sec" style="margin-bottom:5px">El algoritmo prioriza</div>
+        <ul class="list">
+          <li style="font-size:12px">Contenido que genera debate y respuestas</li>
+          <li style="font-size:12px">Video nativo — domina el 80% de sesiones</li>
+          <li style="font-size:12px">Cuentas Premium (mayor distribución orgánica)</li>
+          <li style="font-size:12px">Posts largos hasta 25.000 caracteres</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="sec">Comportamientos que fomenta</div>
+      <div class="row-item"><div class="row-icon" style="background:#E6F1FB;font-size:13px">+</div><div><div class="row-title">Reacción inmediata</div><div class="row-desc">Responden, citan y amplifican en segundos</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#EAF3DE;font-size:13px">N</div><div><div class="row-title">Consumo de noticias</div><div class="row-desc">60% usa X para informarse</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#FAEEDA;font-size:13px">!</div><div><div class="row-title">Debate y opinión</div><div class="row-desc">Plataforma de opinión, no de contemplación</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#FBEAF0;font-size:13px">:)</div><div><div class="row-title">Humor y cultura meme</div><div class="row-desc">Los memes son moneda de cambio en X</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s2">
+  <span class="tag" style="background:#EAF3DE;color:#27500A">02 — Audiencia</span>
+  <div class="slide-title">¿Quién está en X?</div>
+  <div class="slide-sub">Una audiencia más pequeña que TikTok o Instagram, pero de mayor valor estratégico.</div>
+  <div class="cards" style="margin-bottom:14px">
+    <div class="card"><div class="card-label">Usuarios activos/mes</div><div class="card-value">611M</div><div class="card-note">puesto #14 globalmente</div></div>
+    <div class="card"><div class="card-label">Tiempo diario</div><div class="card-value">28 min</div><div class="card-note">más que Reddit y Pinterest</div></div>
+    <div class="card"><div class="card-label">Género</div><div class="card-value">64%</div><div class="card-note">masculino</div></div>
+    <div class="card"><div class="card-label">Edad principal</div><div class="card-value">&lt; 35</div><div class="card-note">millennials y gen Z</div></div>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="sec">Segmentos más activos</div>
+      <ul class="list">
+        <li>Profesionales de tech y startups</li>
+        <li>Periodistas y medios de comunicación</li>
+        <li>Figuras políticas y líderes de opinión</li>
+        <li>Comunidades de nicho: gaming, finanzas, deportes</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec">Relación con las marcas</div>
+      <div class="box">
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:7px">No consumen: interactúan</div>
+        <ul class="list">
+          <li style="font-size:12px">47% prefiere marcas culturalmente relevantes</li>
+          <li style="font-size:12px">61% recomienda marcas a su entorno</li>
+          <li style="font-size:12px">52% recuerda marcas vistas en la plataforma</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s3">
+  <span class="tag" style="background:#FAEEDA;color:#633806">03 — Oportunidades</span>
+  <div class="slide-title">¿Qué pueden ganar las marcas?</div>
+  <div class="slide-sub">Ventajas únicas que ninguna otra plataforma replica — si la marca sabe cómo usarlas.</div>
+  <div class="two-col">
+    <div>
+      <div class="sec">Marcas que mejor funcionan</div>
+      <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:12px">
+        <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Fast food</span>
+        <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Tech</span>
+        <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Medios</span>
+        <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Deportes</span>
+        <span class="pill" style="background:#F1EFE8;color:#5F5E5A">B2B (67%)</span>
+        <span class="pill" style="background:#F1EFE8;color:#5F5E5A">Entretenimiento</span>
+      </div>
+      <div class="sec">Formatos más efectivos</div>
+      <ul class="list">
+        <li>Tweets promocionados integrados al feed</li>
+        <li>Video ads nativos y cortos</li>
+        <li>Hashtags patrocinados en trending</li>
+        <li>X Spaces — audio en vivo</li>
+        <li>Contenido reactivo a tendencias en tiempo real</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec">Ventajas vs otras plataformas</div>
+      <div class="row-item"><div class="row-icon" style="background:#FAEEDA">*</div><div><div class="row-title">Velocidad</div><div class="row-desc">La red más rápida para noticias y tendencias</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#EAF3DE">$</div><div><div class="row-title">ROI publicitario</div><div class="row-desc">$2,70 de retorno por cada $1 invertido con IA</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#E6F1FB">#</div><div><div class="row-title">Comunidades de nicho</div><div class="row-desc">+300% engagement comunitario desde 2023</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#FBEAF0">@</div><div><div class="row-title">Audiencia de alto valor</div><div class="row-desc">Decisores, periodistas, influenciadores de opinión</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <span class="tag" style="background:#FAEEDA;color:#633806">03 — Caso de éxito</span>
+  <div class="slide-title">Wendy's: el roast que cambió el marketing</div>
+  <div class="slide-sub">El caso más citado en la historia del marketing en redes sociales nació íntegramente en Twitter.</div>
+  <div class="two-col">
+    <div>
+      <div class="sec">¿Qué hicieron?</div>
+      <ul class="list">
+        <li>En 2017 adoptaron un tono sarcástico que rompió con el lenguaje corporativo</li>
+        <li>Respondían con "roasts" ingeniosos a usuarios y competidores como McDonald's</li>
+        <li>Crearon su propio feriado: National Roast Day (4 enero)</li>
+        <li>El usuario Carter Wilkerson pidió nuggets gratis — se convirtió en el tweet más retuiteado de 2017</li>
+      </ul>
+      <div class="box" style="margin-top:10px">
+        <div class="quote" style="margin:0">"Roast me." — "Get one of your 51 followers to roast you instead."</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:5px">@Wendys respondiendo a un usuario</div>
+      </div>
+    </div>
+    <div>
+      <div class="sec">Resultados</div>
+      <div class="card" style="margin-bottom:7px"><div class="card-label">Retweets "Nuggs for Carter"</div><div class="card-value">3,37M</div><div class="card-note">récord mundial 2017</div></div>
+      <div class="card" style="margin-bottom:7px"><div class="card-label">National Roast Day 2019</div><div class="card-value">50 países</div><div class="card-note">alcance global</div></div>
+      <div class="card" style="margin-bottom:7px"><div class="card-label">Fast Company 2019</div><div class="card-value">#1</div><div class="card-note">empresa más innovadora en RRSS</div></div>
+      <div style="margin-top:8px;font-size:12px;color:var(--color-text-secondary);line-height:1.5">¿Por qué funcionó en X y no en otra red? Porque X es la única plataforma donde el humor ácido y el debate son parte del ADN cultural.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <span class="tag" style="background:#FCEBEB;color:#791F1F">04 — Limitaciones y riesgos</span>
+  <div class="slide-title">Donde X se vuelve peligrosa para las marcas</div>
+  <div class="slide-sub">Desde 2022, X es la plataforma más volátil e impredecible del ecosistema digital.</div>
+  <div class="cue">Cue oral: "Aquí es donde X se vuelve peligrosa — y el ejemplo que voy a mostrar es la prueba más concreta."</div>
+  <div class="box" style="margin-bottom:12px;border-left:2px solid #E24B4A;border-radius:0">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Caso real: la crisis de brand safety de 2023</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.5">En noviembre de 2023, Media Matters reveló que los anuncios de Apple, IBM, Disney y Comcast aparecían junto a contenido neonazi. En menos de una semana, más de una docena de grandes anunciantes suspendieron sus campañas. Musk respondió atacando públicamente a los anunciantes, agravando la crisis. Resultado: los ingresos publicitarios cayeron más del 50%.</div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Riesgo</th><th>Descripción clave</th><th>Impacto</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill" style="background:#FCEBEB;color:#791F1F">Brand safety</span></td><td>Ads junto a contenido de odio por reducción de moderación</td><td style="color:#791F1F">Alto</td></tr>
+      <tr><td><span class="pill" style="background:#FCEBEB;color:#791F1F">Inestabilidad</span></td><td>Cambios de algoritmo, API y reglas sin previo aviso</td><td style="color:#791F1F">Alto</td></tr>
+      <tr><td><span class="pill" style="background:#FAEEDA;color:#633806">Fake engagement</span></td><td>Bots e inflación de métricas. Alcance cayó 5,3% (−33M usuarios)</td><td style="color:#BA7517">Medio</td></tr>
+      <tr><td><span class="pill" style="background:#F1EFE8;color:#5F5E5A">Imagen</span></td><td>Score de marca: de +2,7 a −12,4 desde la llegada de Musk</td><td style="color:#5F5E5A">Variable</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="slide" id="s6">
+  <span class="tag" style="background:#E6F1FB;color:#0C447C">05 — Estrategia recomendada</span>
+  <div class="slide-title">La pregunta no es "¿estar en X?" sino "¿cómo sobrevivir en X?"</div>
+  <div class="slide-sub">Estar en X sin estrategia es más dañino que no estar. La plataforma amplifica todo — lo bueno y lo malo.</div>
+  <div class="cue">Cue oral: "La pregunta no es si tu marca debería estar en X. La pregunta es cómo sobrevivir en X."</div>
+  <div class="two-col">
+    <div>
+      <div class="sec">Qué hacer</div>
+      <div class="row-item"><div class="row-icon" style="background:#EAF3DE;color:#27500A;font-size:12px">OK</div><div><div class="row-title">Tener una voz de marca clara</div><div class="row-desc">No tienes que ser Wendy's — pero sí auténtico y consistente</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#EAF3DE;color:#27500A;font-size:12px">OK</div><div><div class="row-title">Reaccionar a tendencias relevantes</div><div class="row-desc">La rapidez es ventaja competitiva real en X</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#EAF3DE;color:#27500A;font-size:12px">OK</div><div><div class="row-title">Apostar por video nativo</div><div class="row-desc">Domina el 80% de las sesiones en 2025</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#EAF3DE;color:#27500A;font-size:12px">OK</div><div><div class="row-title">Atención al cliente en tiempo real</div><div class="row-desc">Responder rápido convierte crisis en oportunidades</div></div></div>
+    </div>
+    <div>
+      <div class="sec">Qué evitar</div>
+      <div class="row-item"><div class="row-icon" style="background:#FCEBEB;color:#791F1F;font-size:12px">NO</div><div><div class="row-title">Solo contenido promocional</div><div class="row-desc">Los usuarios bloquean mentalmente la publicidad disfrazada</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#FCEBEB;color:#791F1F;font-size:12px">NO</div><div><div class="row-title">Ignorar menciones</div><div class="row-desc">El silencio en X es el peor error estratégico</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#FCEBEB;color:#791F1F;font-size:12px">NO</div><div><div class="row-title">Sumarse a tendencias sin filtro</div><div class="row-desc">Evaluar siempre coherencia con los valores de marca</div></div></div>
+      <div class="row-item"><div class="row-icon" style="background:#FCEBEB;color:#791F1F;font-size:12px">NO</div><div><div class="row-title">Depender solo de X</div><div class="row-desc">Siempre dentro de una estrategia multicanal</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <span class="tag" style="background:#F1EFE8;color:#444441">Guía para la exposición oral</span>
+  <div class="slide-title">Cómo hablar cada slide en 5–7 min</div>
+  <div class="slide-sub">Decir menos de lo que está escrito. Enfocarse en los insights clave.</div>
+  <table class="tbl">
+    <thead><tr><th>Slide</th><th>Tiempo sugerido</th><th>Cue de apertura</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:500">Portada</td><td>20 seg</td><td>"Si Instagram es donde las marcas se ven perfectas, X es donde son juzgadas."</td></tr>
+      <tr><td style="font-weight:500">Lógica</td><td>45 seg</td><td>"X ya no es solo Twitter. Es una plataforma en transformación radical."</td></tr>
+      <tr><td style="font-weight:500">Audiencia</td><td>40 seg</td><td>"No es la red más grande — pero sí la que tiene la audiencia más influyente."</td></tr>
+      <tr><td style="font-weight:500">Oportunidades</td><td>50 seg</td><td>"¿Qué tiene X que ninguna otra plataforma puede replicar?"</td></tr>
+      <tr><td style="font-weight:500">Caso Wendy's</td><td>60 seg</td><td>"Vamos al caso que lo demuestra todo."</td></tr>
+      <tr><td style="font-weight:500">Riesgos</td><td>60 seg</td><td>"Aquí es donde X se vuelve peligrosa para las marcas."</td></tr>
+      <tr><td style="font-weight:500">Estrategia</td><td>50 seg</td><td>"La pregunta no es si estar en X. Es cómo sobrevivir en X."</td></tr>
+      <tr><td style="font-weight:500">Cierre</td><td>20 seg</td><td>Leer la cita síntesis — pausa — preguntas.</td></tr>
+    </tbody>
+  </table>
+  <div style="font-size:12px;color:var(--color-text-secondary);margin-top:12px">Total estimado: 5 min 45 seg con ritmo normal. Espacio para preguntas: 1 min.</div>
+</div>
+
+<div class="slide" id="s8">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.08em;margin-bottom:14px">CONCLUSIÓN</div>
+    <div class="quote" style="font-size:16px;margin-bottom:18px">"X no es la red más grande, pero sí la más ruidosa. Es donde se forma la agenda pública, donde una respuesta ingeniosa vale más que una campaña millonaria. Pero también es la plataforma más volátil: usarla bien requiere velocidad, autenticidad y voz de marca clara. Usarla mal puede costar más que no usarla."</div>
+    <div class="cards" style="margin-top:6px">
+      <div class="card"><div class="card-label">Oportunidad clave</div><div class="card-value" style="font-size:13px;line-height:1.4">Conversación en tiempo real con audiencias de alto valor</div></div>
+      <div class="card"><div class="card-label">Riesgo principal</div><div class="card-value" style="font-size:13px;line-height:1.4">Brand safety impredecible post-Musk (caso 2023)</div></div>
+      <div class="card"><div class="card-label">Caso modelo</div><div class="card-value" style="font-size:13px;line-height:1.4">Wendy's: humor + autenticidad = viralidad orgánica</div></div>
+    </div>
+    <div style="margin-top:18px;font-size:12px;color:var(--color-text-secondary)">Equipo Pesto · Universidad de San Andrés · 2025</div>
+  </div>
+</div>
+
+<div class="dot-track" id="dots"></div>
+</div>
+
+<script>
+var cur=0,tot=9;
+var dt=document.getElementById('dots');
+for(var i=0;i<tot;i++){var d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.setAttribute('data-i',i);d.onclick=function(){goTo(parseInt(this.getAttribute('data-i')))};dt.appendChild(d)}
+function goTo(n){document.getElementById('s'+cur).classList.remove('active');document.querySelectorAll('.dot')[cur].classList.remove('active');cur=n;document.getElementById('s'+cur).classList.add('active');document.querySelectorAll('.dot')[cur].classList.add('active');document.getElementById('ctr').textContent=(cur+1)+' / '+tot;document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===tot-1}
+function go(d){goTo(Math.max(0,Math.min(tot-1,cur+d)))}
+</script>
